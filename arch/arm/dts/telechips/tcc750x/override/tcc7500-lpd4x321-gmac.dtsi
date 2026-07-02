@@ -10,7 +10,13 @@
 	max-speed = <1000>;
 	phy-interface = "rgmii";
 	interrupt-names = "macirq";
-	phy-mode = "rgmii";
+	/*
+	 * RTL8211F(신규 보드): phylib이 phy-mode를 보고 PHY 내부 TX/RX 딜레이를
+	 * 설정함 — rgmii-id 필수 (하드웨어 검증: TXDLY+RXDLY 둘 다 필요).
+	 * RTL8211E(기존 보드) 드라이버는 phy-mode를 무시하므로 영향 없음.
+	 * phy-interface("rgmii")는 dwmac_tcc 글루 전용 — 그대로 둘 것.
+	 */
+	phy-mode = "rgmii-id";
 	snps,txpbl = <8>;
 	snps,rxpbl = <2>;
 	txclk_delay = <8>;
